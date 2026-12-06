@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causal World-State Representations in LeWorldModel</title>
+<meta name="description" content="How the LeWorldModel encoder represents agent position, block position and block angle on Push-T, tested with probes, ablations, low-rank steering and predictor rollouts.">
+<meta name="color-scheme" content="light">
+<style>
+  :root {
+    --ink: #1c2430;
+    --muted: #4a5360;
+    --rule: #d5d9de;
+    --tint: #f2f4f7;
+    --agent: #1f5fb0;
+    --pos: #c24e1c;
+    --ang: #0f8259;
+    --bar-agent: #2a78d6;
+    --bar-pos: #eb6834;
+    --bar-ang: #1baf7a;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font: 17px/1.55 "Fira Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 960px; margin-left: auto; margin-right: auto; padding: 0 24px; }
+  code { font-family: "Fira Mono", ui-monospace, Consolas, Menlo, monospace; font-size: 0.92em; }
+  a { color: var(--agent); }
+  img { max-width: 100%; height: auto; display: block; }
+  .agent { color: var(--agent); font-weight: 600; }
+  .pos { color: var(--pos); font-weight: 600; }
+  .ang { color: var(--ang); font-weight: 600; }
+
+  /* header */
+  header { padding: 44px 0 0; }
+  .kicker {
+    margin: 0 0 10px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1 { margin: 0 0 14px; font-size: clamp(30px, 5.4vw, 50px); line-height: 1.08; letter-spacing: -0.01em; }
+  .byline { margin: 0 0 18px; font-size: 19px; }
+  .byline span { color: var(--muted); }
+  .mail {
+    font: inherit; font-size: 16px; color: var(--agent); background: none; border: 0; padding: 0;
+    text-decoration: underline; cursor: pointer;
+  }
+  .byline a { font-size: 16px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; }
+  .links a {
+    display: inline-block; padding: 8px 18px; border-radius: 6px;
+    background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px;
+  }
+  .links a:hover, .links a:focus-visible { background: #33404f; }
+  .bar { display: flex; height: 5px; }
+  .bar i { flex: 1; }
+  .bar i:nth-child(1) { background: var(--bar-agent); }
+  .bar i:nth-child(2) { background: var(--bar-pos); }
+  .bar i:nth-child(3) { background: var(--bar-ang); }
+  .lede { margin: 22px 0 0; font-size: clamp(19px, 2.6vw, 24px); line-height: 1.4; }
+
+  /* sections */
+  section { margin: 44px 0 0; }
+  h2 { margin: 0 0 14px; font-size: 26px; line-height: 1.2; }
+  h2 .n { color: var(--muted); font-weight: 600; margin-right: 10px; }
+  .finding h2 { border-top: 3px solid var(--ink); padding-top: 16px; }
+  h3 {
+    margin: 0 0 10px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 12px; padding-left: 1.25em; }
+  li { margin: 0 0 6px; }
+  figure { margin: 0; }
+  figcaption, .note { font-size: 14.5px; color: var(--muted); margin-top: 6px; }
+
+  /* setup band */
+  .band { background: var(--tint); margin-top: 44px; padding: 30px 0 20px; }
+  .band .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 26px; }
+  .frame { position: relative; width: 150px; flex: none; }
+  .frame img, .pair img { border: 1px solid var(--rule); background: #fff; }
+  .frame b { position: absolute; font-size: 13px; line-height: 1; white-space: nowrap; }
+  .intro { display: flex; gap: 22px; align-items: center; }
+  .intro > div:nth-child(2) { flex: 1; min-width: 0; }
+  .intro p { font-size: 15.5px; }
+  .pipeline { flex: 0 0 410px; width: 410px; height: auto; }
+  .pair { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+  .pair img { width: 104px; flex: none; }
+  .pair p { margin: 0 0 0 6px; font-size: 15.5px; }
+  .band li, .band ol li { font-size: 15.5px; }
+
+  /* figure rows */
+  .row { display: flex; gap: 22px; align-items: center; margin: 4px 0 14px; }
+  .row > * { min-width: 0; }
+  .full { margin: 4px 0 14px; }
+  table { border-collapse: collapse; font-size: 15.5px; margin: 6px 0 4px; }
+  th, td { text-align: left; padding: 3px 18px 3px 0; }
+  th { font-weight: 500; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); padding-top: 5px; padding-bottom: 5px; }
+  tr:last-child td { border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
+  .nums { margin: 0; }
+  .nums div { display: flex; align-items: baseline; line-height: 1.15; }
+  .nums strong { font-size: 40px; font-weight: 700; }
+  .nums .sd { align-self: flex-start; font-size: 14px; margin: 9px 12px 0 3px; }
+
+  pre {
+    margin: 0; padding: 16px 18px; overflow-x: auto;
+    background: var(--tint); border-radius: 6px;
+    font: 14px/1.5 "Fira Mono", ui-monospace, Consolas, Menlo, monospace;
+  }
+  footer { margin: 44px 0 0; padding: 18px 0 44px; border-top: 1px solid var(--rule); font-size: 14.5px; color: var(--muted); }
+
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .band .cols { grid-template-columns: 1fr; gap: 22px; }
+    .intro { flex-wrap: wrap; }
+    .intro > div:nth-child(2) { flex: 1 1 180px; }
+    .pipeline { flex: 1 1 100%; width: 100%; max-width: 440px; }
+    .row { flex-direction: column; align-items: stretch; }
+    .row > * { flex: none !important; width: 100% !important; max-width: 520px; }
+    .row > figure { max-width: 300px; }
+    .nums strong { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <p class="kicker">Interpretability as a Science · NeurIPS 2026 workshop</p>
+  <h1>Causal World-State Representations in LeWorldModel</h1>
+  <p class="byline"><strong>Roy Justus</strong> <span>· Johns Hopkins University ·</span>
+    <button type="button" class="mail" data-a="2sutsujr" data-b="ude.uhj">Show email</button></p>
+  <nav class="links" aria-label="Paper links">
+    <a href="https://neurips.cc/virtual/2026/loc/sydney/166059">Paper</a>
+    <a href="poster.pdf">Poster (PDF)</a>
+  </nav>
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="lede">
+    One attention head writes <span class="agent">agent position</span>.
+    <span class="pos">Block position</span> and <span class="ang">block angle</span> depend on many writes,
+    in overlapping subspaces. Low-rank edits to all three persist through four predictor steps.
+  </p>
+</header>
+
+<main>
+
+<section class="wrap" id="abstract">
+  <h2>Abstract</h2>
+  <p>
+    Joint-Embedding Predictive Architectures learn latent-space world models that support planning, but how
+    those latents organize world state is an active target of research. We probe every sublayer write site of
+    the LeWorldModel (LeWM) encoder on Push-T, recovering agent position, block position and block angle from
+    the <code>[CLS]</code> residual stream, and verify each representation causally: donor-free low-rank
+    controllers steer the latent, and edits are assessed under autoregressive rollout through the model's own
+    action-conditioned predictor. The three quantities are encoded in three structurally different ways. Agent
+    position is written by a single attention head whose layer, but not presence, varies across training runs;
+    its mean ablation drops decodability to chance or worse, and a rank-4 steering edit retains 96% progress
+    after four autoregressive steps. Block position and angle have distinct but overlapping rank-12 subspaces
+    carrying a planar position core and a position-dependent circular angle code; their steered edits retain
+    ≈80% progress at the same horizon. These findings replicate across the released weights and five
+    independently seeded retrainings, on a 100,000-state off-policy dataset that separates true state encoding
+    from on-policy correlation.
+  </p>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <h3>Push-T and LeWM</h3>
+    <div class="intro">
+      <div class="frame">
+        <img src="img/pusht_0.png" width="896" height="896" alt="A Push-T frame: a grey T-shaped block, a small blue agent dot and a green T-shaped goal outline.">
+        <b style="left:66%; top:30.7%; transform:translateY(-50%); color:var(--agent)">agent</b>
+        <b style="left:13%; top:43%">block</b>
+        <b style="left:61%; top:66.7%; transform:translateY(-50%); color:var(--ang)">goal</b>
+      </div>
+      <div>
+        <p>The agent pushes the T block onto the goal.</p>
+        <p style="margin:0">
+          LeWM is a JEPA world model trained from pixels and actions, with no state labels. Its predictor sees
+          each frame only as <i>z</i>, a 192-d projection of the encoder's <code>[CLS]</code> token.
+        </p>
+      </div>
+    <svg class="pipeline" viewBox="0 0 500 96" role="img" aria-label="Three frames go through the ViT-Tiny encoder to give three latents. The predictor takes the three latents and three actions and outputs the next latent.">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/>
+        </marker>
+      </defs>
+      <g font-family="Fira Sans, system-ui, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle">
+        <text x="26" y="62">3</text><text x="26" y="80">frames</text>
+        <rect x="72" y="46" width="92" height="42" fill="#fff" stroke="#1c2430" stroke-width="1.6"/>
+        <text x="118" y="64">ViT-Tiny</text><text x="118" y="81">encoder</text>
+        <text x="237" y="72" font-style="italic">z<tspan font-size="10" dy="4">t−2</tspan><tspan dy="-4" font-style="normal">, </tspan>z<tspan font-size="10" dy="4">t−1</tspan><tspan dy="-4" font-style="normal">, </tspan>z<tspan font-size="10" dy="4">t</tspan></text>
+        <rect x="330" y="46" width="96" height="42" fill="#fff" stroke="#1c2430" stroke-width="1.6"/>
+        <text x="378" y="72">predictor</text>
+        <text x="378" y="16">3 actions</text>
+        <text x="488" y="72" font-style="italic">ẑ<tspan font-size="10" dy="4">t+1</tspan></text>
+      </g>
+      <g stroke="#1c2430" stroke-width="1.6" fill="none" marker-end="url(#ah)">
+        <path d="M52 67 H70"/><path d="M164 67 H190"/><path d="M286 67 H328"/><path d="M426 67 H464"/><path d="M378 23 V44"/>
+      </g>
+    </svg>
+    </div>
+  </div>
+  <div class="wrap cols">
+    <div>
+      <h3>Six checkpoints, off-policy data</h3>
+      <ul>
+        <li>The released checkpoint (96% planning success) and five retrained seeds (94 ± 4%).</li>
+        <li>Expert data: 2.3M frames from an expert policy. Agent and block states are correlated.</li>
+        <li>Off-policy data: 100,000 renders with agent, block and angle sampled independently.</li>
+      </ul>
+      <div class="pair">
+        <img src="img/pair_a.png" width="896" height="896" alt="First frame of a counterfactual pair.">
+        <img src="img/pair_b.png" width="896" height="896" alt="Second frame of the pair: the same state with only the block angle changed.">
+        <p><strong>Counterfactual pairs.</strong> Two frames that differ in one variable, here block angle. 4,096 to fit, 1,024 held out.</p>
+      </div>
+    </div>
+
+    <div>
+      <h3>Method</h3>
+      <ol>
+        <li><strong>Probe.</strong> Linear probes on <code>[CLS]</code> after every attention and MLP write.</li>
+        <li><strong>Ablate.</strong> Replace one write to <code>[CLS]</code> with its mean. Score the same probes.</li>
+        <li><strong>Find a subspace.</strong> Top singular vectors of pair differences: rank 4 in the pointer head's write, rank 12 in layer-12 <code>[CLS]</code>.</li>
+        <li><strong>Steer (donor-free).</strong> An MLP maps a numeric target and the source's prior-layer <code>[CLS]</code> to subspace coordinates.</li>
+        <li><strong>Roll out.</strong> Edit three context latents, then run the predictor four steps unedited.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<section class="wrap finding" id="finding-1">
+  <h2><span class="n">1</span>Expert data inflates early agent probes</h2>
+  <figure class="full">
+    <img src="img/probes.svg" width="765" height="255" alt="Probe NMSE by encoder layer for agent position, block position and block angle, on off-policy data (solid) and expert data (dashed). For agent position the expert curve sits far below the off-policy curve until about layer 11.">
+  </figure>
+  <ul>
+    <li>NMSE: 0 is perfect, 1 is chance.</li>
+    <li>At layer 1 the released checkpoint's agent probe scores 0.56 on expert frames, 1.00 off-policy. The gap closes at layer 11.</li>
+    <li>Block position decodes equally well on both.</li>
+  </ul>
+</section>
+
+<section class="wrap finding" id="finding-2">
+  <h2><span class="n">2</span>One attention head writes agent position</h2>
+  <div class="row">
+    <img style="flex:98" src="img/cliffs.svg" width="278" height="238" alt="Agent probe NMSE by encoder layer for six checkpoints. Each curve drops sharply to near zero somewhere between layers 8 and 12.">
+    <img style="flex:106" src="img/head_ablation.svg" width="300" height="238" alt="Agent probe NMSE for six checkpoints: intact and with another head ablated it stays near zero; with the pointer head ablated it rises above chance.">
+    <figure style="flex:60">
+      <img src="img/pointer_attention.png" width="1015" height="1015" alt="A Push-T frame with the pointer head's attention overlaid: it is concentrated on the patches under the agent.">
+      <figcaption>pointer head attention</figcaption>
+    </figure>
+  </div>
+  <ul>
+    <li>Mean-ablating the pointer head's write takes the agent probe from below 0.07 to above 1 in all six checkpoints. Ablating another head in its layer leaves it at 0.08 or below.</li>
+    <li>The head puts 96 to 98% of its attention on the 3 to 4 patches under the agent (uniform: 1.4%).</li>
+    <li>Each checkpoint has one primary pointer head, in layers 8 to 12.</li>
+  </ul>
+</section>
+
+<section class="wrap finding" id="finding-3">
+  <h2><span class="n">3</span>Block codes are distributed: a planar position core, a position-dependent angle ring</h2>
+  <div class="row" style="align-items:flex-start">
+    <img style="flex:120" src="img/ablation.svg" width="340" height="221" alt="Rise in probe NMSE by encoder layer when ablating all writes up to a layer (solid) versus the largest single write (dashed), for block angle and block position. Only the cumulative ablation rises.">
+    <div style="flex:146">
+      <p>Single-write ablations barely change the block probes. Cumulative ablation pushes them past chance.</p>
+      <table>
+        <thead><tr><th>code</th><th>closure</th><th>implied shape</th></tr></thead>
+        <tbody>
+          <tr><td class="agent">agent write</td><td>0.98 – 1.00</td><td>planar</td></tr>
+          <tr><td class="pos">block position</td><td>0.94 – 1.00</td><td>planar</td></tr>
+          <tr><td class="ang">block angle</td><td>0.23 – 0.28</td><td>circular</td></tr>
+        </tbody>
+      </table>
+      <p class="note">closure: 1 is an open curve, 0 a closed loop</p>
+    </div>
+  </div>
+  <figure class="full">
+    <img src="img/rings.png" width="2339" height="538" alt="Four scatter plots of the block angle code, one per quadrant of block position, coloured by block angle. In each the points form a ring, and the ring differs between quadrants.">
+    <figcaption>Angle code on its fitted sin/cos plane, split by quadrant of block position (shared axes). Line: mean code in successive angle bins.</figcaption>
+  </figure>
+  <ul>
+    <li>Block subspaces overlap 0.65 to 0.74 in mean cos<sup>2</sup> of principal angles. Random subspaces overlap 0.05, and the agent write 0.06 to 0.14.</li>
+    <li>Per-quadrant sin and cos fits roughly double the pooled <i>R</i><sup>2</sup>.</li>
+  </ul>
+</section>
+
+<section class="wrap finding" id="finding-4">
+  <h2><span class="n">4</span>Low-rank edits steer all three variables and persist through rollout</h2>
+  <div class="row">
+    <img style="flex:196" src="img/steer_overlay.svg" width="556" height="198" alt="Three frames, one per steered variable. In each, the state decoded before the edit is drawn pale, the state decoded after the edit is drawn solid, and the numeric target is a dashed outline, with an arrow from before to after. The agent lands close to its target, the block moves most of the way to its target position, and the block rotates to its target angle.">
+    <figure style="flex:72">
+      <img src="img/steer_key.svg" width="204" height="102" alt="Key: pale shape, before the edit; solid shape, after the edit; dashed outline, numeric target.">
+      <figcaption>Decoded by linear probes.</figcaption>
+    </figure>
+  </div>
+  <div class="row">
+    <img style="flex:126" src="img/progress.svg" width="357" height="210" alt="Latent progress against predictor steps after the last edit, axis from 50 to 100 percent. Agent position stays near 96 percent; block angle and block position rise from the mid 70s to about 80 percent, just under the dashed oracle lines.">
+    <div style="flex:140">
+      <p style="margin-bottom:4px">Latent progress at step four</p>
+      <div class="nums">
+        <div><strong class="agent">96.5%</strong><span class="sd agent" style="font-weight:400">±1.8</span>agent, rank 4</div>
+        <div><strong class="pos">80.1%</strong><span class="sd pos" style="font-weight:400">±2.2</span>block position, rank 12</div>
+        <div><strong class="ang">81.8%</strong><span class="sd ang" style="font-weight:400">±2.3</span>block angle, rank 12</div>
+      </div>
+      <p class="note">0% is the source latent, 100% the donor.<br>Mean ± SD of six checkpoints.</p>
+    </div>
+  </div>
+  <ul>
+    <li>The controller sees a numeric target and the source <code>[CLS]</code>. The oracle copies its coordinates from an encoded donor frame.</li>
+    <li>Without the source <code>[CLS]</code>, one-step block edits cause 2 to 4 times the collateral change.</li>
+    <li>Decoded error at step four, steered vs an encoded donor frame: agent 50 vs 48 px, block 22 vs 16 px, angle 14° vs 9°.</li>
+  </ul>
+</section>
+
+<section class="wrap" id="limits">
+  <h2>Limits</h2>
+  <p>
+    Push-T only. ViT-Tiny has three heads per layer. Ablations replace <code>[CLS]</code> writes, so they show
+    where information enters <code>[CLS]</code>, not where it is computed. Rollouts rarely include agent-block
+    contact.
+  </p>
+</section>
+
+<section class="wrap" id="cite">
+  <h2>Cite</h2>
+<pre>@inproceedings{justus2026causal,
+  title     = {Causal World-State Representations in LeWorldModel},
+  author    = {Justus, Roy},
+  booktitle = {NeurIPS 2026 Workshop on Interpretability as a Science},
+  year      = {2026}
+}</pre>
+</section>
+
+</main>
+
+<footer class="wrap">
+  LeWM: Maes et al. 2026. Push-T: Chi et al. 2023. Expert data: Zhou et al. 2025.
+</footer>
+
+<script>
+  // The address is stored reversed and in two parts, and is only assembled on click,
+  // so it never appears in the page source or in the page as first rendered.
+  document.querySelectorAll(".mail").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var flip = function (t) { return t.split("").reverse().join(""); };
+      var address = flip(button.dataset.a) + String.fromCharCode(64) + flip(button.dataset.b);
+      var link = document.createElement("a");
+      link.href = "mai" + "lto:" + address;
+      link.textContent = address;
+      button.replaceWith(link);
+    });
+  });
+</script>
+</body>
+</html>
