@@ -113,6 +113,13 @@
     background: var(--tint); border-radius: 6px;
     font: 14px/1.5 "Fira Mono", ui-monospace, Consolas, Menlo, monospace;
   }
+  .refs { list-style: none; padding: 0; font-size: 15.5px; }
+  .refs li { margin: 0 0 12px; }
+  .refs span {
+    display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.09em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .refs a { overflow-wrap: anywhere; }
   footer { margin: 44px 0 0; padding: 18px 0 44px; border-top: 1px solid var(--rule); font-size: 14.5px; color: var(--muted); }
 
   @media (max-width: 760px) {
@@ -338,11 +345,27 @@
 }</pre>
 </section>
 
+<section class="wrap" id="references">
+  <h2>References</h2>
+  <ul class="refs">
+    <li><span>LeWM</span> Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun, and Randall Balestriero.
+      LeWorldModel: Stable end-to-end joint-embedding predictive architecture from pixels, 2026.
+      <a href="https://arxiv.org/abs/2603.19312">arXiv:2603.19312</a>.</li>
+    <li><span>Push-T</span> Cheng Chi, Siyuan Feng, Yilun Du, Zhenjia Xu, Eric Cousineau, Benjamin CM Burchfiel, and Shuran Song.
+      Diffusion Policy: Visuomotor Policy Learning via Action Diffusion.
+      In <i>Proceedings of Robotics: Science and Systems</i>, Daegu, Republic of Korea, July 2023.
+      <a href="https://doi.org/10.15607/RSS.2023.XIX.026">doi:10.15607/RSS.2023.XIX.026</a>.</li>
+    <li><span>Expert data</span> Gaoyue Zhou, Hengkai Pan, Yann LeCun, and Lerrel Pinto.
+      DINO-WM: World models on pre-trained visual features enable zero-shot planning.
+      In <i>Proceedings of the 42nd International Conference on Machine Learning</i>, volume 267 of
+      <i>Proceedings of Machine Learning Research</i>, pages 79115–79135. PMLR, 2025.
+      <a href="https://proceedings.mlr.press/v267/zhou25t.html">proceedings.mlr.press/v267/zhou25t.html</a>.</li>
+  </ul>
+</section>
+
 </main>
 
-<footer class="wrap">
-  LeWM: Maes et al. 2026. Push-T: Chi et al. 2023. Expert data: Zhou et al. 2025.
-</footer>
+<footer class="wrap"></footer>
 
 <script>
   // The address is stored reversed and in two parts, and is only assembled on click,
