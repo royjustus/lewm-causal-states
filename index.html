@@ -113,12 +113,8 @@
     background: var(--tint); border-radius: 6px;
     font: 14px/1.5 "Fira Mono", ui-monospace, Consolas, Menlo, monospace;
   }
-  .refs { list-style: none; padding: 0; font-size: 15.5px; }
-  .refs li { margin: 0 0 12px; }
-  .refs span {
-    display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.09em;
-    text-transform: uppercase; color: var(--muted);
-  }
+  .refs { list-style: none; padding: 0; font-size: 15px; line-height: 1.5; }
+  .refs li { margin: 0 0 10px; padding-left: 1.4em; text-indent: -1.4em; }
   .refs a { overflow-wrap: anywhere; }
   footer { margin: 44px 0 0; padding: 18px 0 44px; border-top: 1px solid var(--rule); font-size: 14.5px; color: var(--muted); }
 
@@ -348,18 +344,25 @@
 <section class="wrap" id="references">
   <h2>References</h2>
   <ul class="refs">
-    <li><span>LeWM</span> Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun, and Randall Balestriero.
-      LeWorldModel: Stable end-to-end joint-embedding predictive architecture from pixels, 2026.
-      <a href="https://arxiv.org/abs/2603.19312">arXiv:2603.19312</a>.</li>
-    <li><span>Push-T</span> Cheng Chi, Siyuan Feng, Yilun Du, Zhenjia Xu, Eric Cousineau, Benjamin CM Burchfiel, and Shuran Song.
-      Diffusion Policy: Visuomotor Policy Learning via Action Diffusion.
-      In <i>Proceedings of Robotics: Science and Systems</i>, Daegu, Republic of Korea, July 2023.
-      <a href="https://doi.org/10.15607/RSS.2023.XIX.026">doi:10.15607/RSS.2023.XIX.026</a>.</li>
-    <li><span>Expert data</span> Gaoyue Zhou, Hengkai Pan, Yann LeCun, and Lerrel Pinto.
-      DINO-WM: World models on pre-trained visual features enable zero-shot planning.
-      In <i>Proceedings of the 42nd International Conference on Machine Learning</i>, volume 267 of
-      <i>Proceedings of Machine Learning Research</i>, pages 79115–79135. PMLR, 2025.
-      <a href="https://proceedings.mlr.press/v267/zhou25t.html">proceedings.mlr.press/v267/zhou25t.html</a>.</li>
+    <li>Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent, Michael Rabbat, Yann LeCun, and Nicolas Ballas. Self-supervised learning from images with a joint-embedding predictive architecture. In <i>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</i>, pages 15619–15629, 2023.</li>
+    <li>Mahmoud Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes, Mojtaba Komeili, Matthew Muckley, Ammar Rizvi, Claire Roberts, Koustuv Sinha, Artem Zholus, Sergio Arnaud, Abha Gejji, Ada Martin, Francois Robert Hogan, Daniel Dugas, Piotr Bojanowski, Vasil Khalidov, Patrick Labatut, Francisco Massa, Marc Szafraniec, Kapil Krishnakumar, Yong Li, Xiaodong Ma, Sarath Chandar, Franziska Meier, Yann LeCun, Michael Rabbat, and Nicolas Ballas. V-JEPA 2: Self-supervised video models enable understanding, prediction and planning. <i>arXiv preprint <a href="https://arxiv.org/abs/2506.09985">arXiv:2506.09985</a></i>, 2025.</li>
+    <li>Randall Balestriero and Yann LeCun. LeJEPA: Provable and scalable self-supervised learning without the heuristics. <i>arXiv preprint <a href="https://arxiv.org/abs/2511.08544">arXiv:2511.08544</a></i>, 2025.</li>
+    <li>Guus Bouwens. Causal state variables in V-JEPA 2 latents: Discovery, intervention, and portability. In <i>Mechanistic Interpretability Workshop at ICML</i>, 2026. <a href="https://openreview.net/forum?id=CC5xKstwmf">openreview.net/forum?id=CC5xKstwmf</a>.</li>
+    <li>Cheng Chi, Siyuan Feng, Yilun Du, Zhenjia Xu, Eric Cousineau, Benjamin CM Burchfiel, and Shuran Song. Diffusion Policy: Visuomotor Policy Learning via Action Diffusion. In <i>Proceedings of Robotics: Science and Systems</i>, Daegu, Republic of Korea, July 2023. <a href="https://doi.org/10.15607/RSS.2023.XIX.026">doi:10.15607/RSS.2023.XIX.026</a>.</li>
+    <li>Nelson Elhage, Neel Nanda, Catherine Olsson, Tom Henighan, Nicholas Joseph, Ben Mann, Amanda Askell, Yuntao Bai, Anna Chen, Tom Conerly, Nova DasSarma, Dawn Drain, Deep Ganguli, Zac Hatfield-Dodds, Danny Hernandez, Andy Jones, Jackson Kernion, Liane Lovitt, Kamal Ndousse, Dario Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish, and Chris Olah. A mathematical framework for transformer circuits. <i>Transformer Circuits Thread</i>, 2021. <a href="https://transformer-circuits.pub/2021/framework/index.html">transformer-circuits.pub/2021/framework/index.html</a>.</li>
+    <li>Joshua Engels, Eric J. Michaud, Isaac Liao, Wes Gurnee, and Max Tegmark. Not all language model features are one-dimensionally linear. In <i>International Conference on Learning Representations</i>, 2025. <a href="https://openreview.net/forum?id=d63a4AM4hb">openreview.net/forum?id=d63a4AM4hb</a>.</li>
+    <li>Rio Alexa Fear, Payel Mukhopadhyay, Michael McCabe, Alberto Bietti, and Miles Cranmer. Physics steering: Causal control of cross-domain concepts in a physics foundation model, 2025. <a href="https://arxiv.org/abs/2511.20798">arxiv.org/abs/2511.20798</a>.</li>
+    <li>Pete Florence, Corey Lynch, Andy Zeng, Oscar A Ramirez, Ayzaan Wahid, Laura Downs, Adrian Wong, Johnny Lee, Igor Mordatch, and Jonathan Tompson. Implicit behavioral cloning. In Aleksandra Faust, David Hsu, and Gerhard Neumann, editors, <i>Proceedings of the 5th Conference on Robot Learning</i>, volume 164 of <i>Proceedings of Machine Learning Research</i>, pages 158–168. PMLR, 08–11 Nov 2022. <a href="https://proceedings.mlr.press/v164/florence22a.html">proceedings.mlr.press/v164/florence22a.html</a>.</li>
+    <li>Sonia Joseph, Quentin Garrido, Randall Balestriero, Matthew Kowal, Thomas Fel, Shahab Bakhtiari, Blake Aaron Richards, and Michael Rabbat. Interpreting physics in video world models. In <i>Proceedings of the 43rd International Conference on Machine Learning</i>, volume 306 of <i>Proceedings of Machine Learning Research</i>, pages 54687–54724. PMLR, 2026. <a href="https://proceedings.mlr.press/v306/joseph26a.html">proceedings.mlr.press/v306/joseph26a.html</a>.</li>
+    <li>Yann LeCun. A path towards autonomous machine intelligence. OpenReview, 2022. <a href="https://openreview.net/pdf?id=BZ5a1r-kVsf">openreview.net/pdf?id=BZ5a1r-kVsf</a>. Version 0.9.2, 2022-06-27.</li>
+    <li>Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun, and Randall Balestriero. LeWorldModel: Stable end-to-end joint-embedding predictive architecture from pixels, 2026. <a href="https://arxiv.org/abs/2603.19312">arxiv.org/abs/2603.19312</a>.</li>
+    <li>Kevin Meng, David Bau, Alex Andonian, and Yonatan Belinkov. Locating and editing factual associations in GPT. In <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, 2022.</li>
+    <li>Vincent Micheli, Eloi Alonso, and François Fleuret. Transformers are sample-efficient world models. In <i>The Eleventh International Conference on Learning Representations</i>, 2023. <a href="https://openreview.net/forum?id=vhFu1Acb0xb">openreview.net/forum?id=vhFu1Acb0xb</a>.</li>
+    <li>Neel Nanda, Andrew Lee, and Martin Wattenberg. Emergent linear representations in world models of self-supervised sequence models. In Yonatan Belinkov, Sophie Hao, Jaap Jumelet, Najoung Kim, Arya McCarthy, and Hosein Mohebbi, editors, <i>Proceedings of the 6th BlackboxNLP Workshop: Analyzing and Interpreting Neural Networks for NLP</i>, pages 16–30, Singapore, December 2023. Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2023.blackboxnlp-1.2">doi:10.18653/v1/2023.blackboxnlp-1.2</a>. <a href="https://aclanthology.org/2023.blackboxnlp-1.2/">aclanthology.org/2023.blackboxnlp-1.2/</a>.</li>
+    <li>Nina Rimsky, Nick Gabrieli, Julian Schulz, Meg Tong, Evan Hubinger, and Alexander Turner. Steering Llama 2 via contrastive activation addition. In <i>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</i>, pages 15504–15522, Bangkok, Thailand, August 2024. Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2024.acl-long.828">doi:10.18653/v1/2024.acl-long.828</a>. <a href="https://aclanthology.org/2024.acl-long.828/">aclanthology.org/2024.acl-long.828/</a>.</li>
+    <li>Jesse Vig, Sebastian Gehrmann, Yonatan Belinkov, Sharon Qian, Daniel Nevo, Yaron Singer, and Stuart Shieber. Investigating gender bias in language models using causal mediation analysis. In <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, 2020.</li>
+    <li>Gaoyue Zhou, Hengkai Pan, Yann LeCun, and Lerrel Pinto. DINO-WM: World models on pre-trained visual features enable zero-shot planning. In <i>Proceedings of the 42nd International Conference on Machine Learning</i>, volume 267 of <i>Proceedings of Machine Learning Research</i>, pages 79115–79135. PMLR, 2025. <a href="https://proceedings.mlr.press/v267/zhou25t.html">proceedings.mlr.press/v267/zhou25t.html</a>.</li>
+    <li>Andy Zou, Long Phan, Sarah Chen, James Campbell, Phillip Guo, Richard Ren, Alexander Pan, Xuwang Yin, Mantas Mazeika, Ann-Kathrin Dombrowski, Shashwat Goel, Nathaniel Li, Michael J. Byun, Zifan Wang, Alex Mallen, Steven Basart, Sanmi Koyejo, Dawn Song, Matt Fredrikson, J. Zico Kolter, and Dan Hendrycks. Representation engineering: A top-down approach to AI transparency, 2023. <a href="https://arxiv.org/abs/2310.01405">arxiv.org/abs/2310.01405</a>.</li>
   </ul>
 </section>
 
