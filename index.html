@@ -18,31 +18,29 @@
     --bar-agent: #2a78d6;
     --bar-pos: #eb6834;
     --bar-ang: #1baf7a;
+    --measure: 740px;
   }
   * { box-sizing: border-box; }
-  html { color-scheme: light; }
+  html { color-scheme: light; scroll-behavior: smooth; }
   body {
     margin: 0;
     background: #fff;
     color: var(--ink);
-    font: 17px/1.55 "Fira Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font: 17px/1.6 "Fira Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     -webkit-text-size-adjust: 100%;
   }
   .wrap { max-width: 960px; margin-left: auto; margin-right: auto; padding: 0 24px; }
   code { font-family: "Fira Mono", ui-monospace, Consolas, Menlo, monospace; font-size: 0.92em; }
   a { color: var(--agent); }
   img { max-width: 100%; height: auto; display: block; }
+  sup, sub { line-height: 0; font-size: 0.72em; }
   .agent { color: var(--agent); font-weight: 600; }
   .pos { color: var(--pos); font-weight: 600; }
   .ang { color: var(--ang); font-weight: 600; }
 
   /* header */
   header { padding: 44px 0 0; }
-  .kicker {
-    margin: 0 0 10px;
-    font-size: 16px;
-    color: var(--muted);
-  }
+  .kicker { margin: 0 0 10px; font-size: 16px; color: var(--muted); }
   h1 { margin: 0 0 14px; font-size: clamp(30px, 5.4vw, 50px); line-height: 1.08; letter-spacing: -0.01em; }
   .byline { margin: 0 0 18px; font-size: 19px; }
   .byline span { color: var(--muted); }
@@ -65,65 +63,88 @@
   .lede { margin: 22px 0 0; font-size: clamp(19px, 2.6vw, 24px); line-height: 1.4; }
 
   /* sections */
-  section { margin: 44px 0 0; }
+  section { margin: 48px 0 0; }
   h2 { margin: 0 0 14px; font-size: 26px; line-height: 1.2; }
   h2 .n { color: var(--muted); font-weight: 600; margin-right: 10px; }
   .finding h2 { border-top: 3px solid var(--ink); padding-top: 16px; }
-  h3 {
-    margin: 0 0 10px;
-    font-size: 13px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
-    color: var(--muted);
-  }
-  p { margin: 0 0 12px; }
-  ul, ol { margin: 0 0 12px; padding-left: 1.25em; }
+  h3 { margin: 26px 0 8px; font-size: 18px; line-height: 1.3; }
+  p, ul, ol, .eq { max-width: var(--measure); }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 14px; padding-left: 1.25em; }
   li { margin: 0 0 6px; }
-  figure { margin: 0; }
-  figcaption, .note { font-size: 14.5px; color: var(--muted); margin-top: 6px; }
+  figure { margin: 22px 0; }
+  figcaption, .note { font-size: 14.5px; line-height: 1.5; color: var(--muted); margin-top: 8px; max-width: var(--measure); }
+  .eq { margin: 0 0 14px; padding-left: 1.6em; font-size: 17.5px; overflow-x: auto; white-space: nowrap; }
 
-  /* setup band */
-  .band { background: var(--tint); margin-top: 44px; padding: 30px 0 20px; }
-  .band .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 26px; }
-  .frame { position: relative; width: 150px; flex: none; }
+  /* setup */
+  .frame { position: relative; width: 170px; flex: none; }
   .frame img, .pair img { border: 1px solid var(--rule); background: #fff; }
   .frame b { position: absolute; font-size: 13px; line-height: 1; white-space: nowrap; }
-  .intro { display: flex; gap: 22px; align-items: center; }
-  .intro > div:nth-child(2) { flex: 1; min-width: 0; }
-  .intro p { font-size: 15.5px; }
-  .pipeline { flex: 0 0 410px; width: 410px; height: auto; }
-  .pair { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
-  .pair img { width: 104px; flex: none; }
-  .pair p { margin: 0 0 0 6px; font-size: 15.5px; }
-  .band li, .band ol li { font-size: 15.5px; }
+  .beside { display: flex; gap: 26px; align-items: flex-start; max-width: 960px; }
+  .beside > div { flex: 1; min-width: 0; }
+  .beside > .frame, .beside > .pair { flex: none; }
+  .pipeline { display: block; width: 100%; max-width: 470px; height: auto; margin: 4px 0 16px; }
+  .pair { display: flex; gap: 8px; flex: none; }
+  .pair img { width: 120px; }
+  .cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; margin-top: 8px; }
+
+  /* method band */
+  .band { background: var(--tint); margin-top: 48px; padding: 30px 0 22px; }
+  .band section { margin-top: 0; }
+  details { max-width: var(--measure); }
+  summary { cursor: pointer; }
+  summary:hover { color: var(--agent); }
+  details > p:first-of-type, details > .scroll:first-of-type { margin-top: 10px; }
+  .steps { padding-left: 1.4em; }
+  .steps > li { margin-bottom: 10px; }
+  .steps details p { font-size: 16px; }
+  details.more { margin: 0 0 14px; max-width: 960px; }
+  details.more > summary { font-weight: 600; }
 
   /* figure rows */
-  .row { display: flex; gap: 22px; align-items: center; margin: 4px 0 14px; }
+  .row { display: flex; gap: 22px; align-items: center; margin: 22px 0; }
   .row > * { min-width: 0; }
-  .full { margin: 4px 0 14px; }
-  table { border-collapse: collapse; font-size: 15.5px; margin: 6px 0 4px; }
-  th, td { text-align: left; padding: 3px 18px 3px 0; }
-  th { font-weight: 500; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); padding-top: 5px; padding-bottom: 5px; }
-  tr:last-child td { border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
+  .row figure { margin: 0; }
+  .scroll { overflow-x: auto; margin: 18px 0 6px; }
+  table { border-collapse: collapse; font-size: 15px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 4px 18px 4px 0; white-space: nowrap; }
+  th:last-child, td:last-child { padding-right: 0; }
+  thead th { font-weight: 600; }
+  thead tr:first-child th { border-top: 2px solid var(--ink); padding-top: 6px; }
+  thead tr:last-child th { border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+  tbody tr:last-child td { border-bottom: 2px solid var(--ink); padding-bottom: 7px; }
+  tbody tr.sep td { border-top: 1px solid var(--rule); }
+  td.sub { padding-left: 1.4em; }
+  th.grp { text-align: center; border-bottom: 1px solid var(--rule); }
+  .num { text-align: right; }
+  .tcap { font-size: 14.5px; line-height: 1.5; color: var(--muted); margin: 18px 0 0; }
+  .tcap + .scroll { margin-top: 8px; }
   .nums { margin: 0; }
   .nums div { display: flex; align-items: baseline; line-height: 1.15; }
   .nums strong { font-size: 40px; font-weight: 700; }
   .nums .sd { align-self: flex-start; font-size: 14px; margin: 9px 12px 0 3px; }
 
+  .cite { position: relative; max-width: var(--measure); }
+  .copy {
+    position: absolute; top: 10px; right: 10px;
+    font: inherit; font-size: 14px; padding: 4px 12px; border-radius: 5px;
+    border: 1px solid var(--rule); background: #fff; color: var(--ink); cursor: pointer;
+  }
   pre {
     margin: 0; padding: 16px 18px; overflow-x: auto;
     background: var(--tint); border-radius: 6px;
     font: 14px/1.5 "Fira Mono", ui-monospace, Consolas, Menlo, monospace;
   }
-  .refs { list-style: none; padding: 0; font-size: 15px; line-height: 1.5; }
-  .refs li { margin: 0 0 10px; padding-left: 1.4em; text-indent: -1.4em; }
+  .refs { list-style: none; padding: 0; font-size: 15px; line-height: 1.5; max-width: 960px; }
+  .refs li { margin: 0 0 10px; padding-left: 1.4em; text-indent: -1.4em; scroll-margin-top: 16px; }
+  .refs li:target { background: var(--tint); }
   .refs a { overflow-wrap: anywhere; }
   footer { margin: 44px 0 0; padding: 18px 0 44px; border-top: 1px solid var(--rule); font-size: 14.5px; color: var(--muted); }
 
   @media (max-width: 760px) {
     body { font-size: 16px; }
-    .band .cols { grid-template-columns: 1fr; gap: 22px; }
-    .intro { flex-wrap: wrap; }
-    .intro > div:nth-child(2) { flex: 1 1 180px; }
-    .pipeline { flex: 1 1 100%; width: 100%; max-width: 440px; }
+    .beside { flex-direction: column; gap: 14px; }
+    .cols { grid-template-columns: 1fr; gap: 0; }
     .row { flex-direction: column; align-items: stretch; }
     .row > * { flex: none !important; width: 100% !important; max-width: 520px; }
     .row > figure { max-width: 300px; }
@@ -171,87 +192,168 @@
   </p>
 </section>
 
-<div class="band">
-  <div class="wrap">
-    <h3>Push-T and LeWM</h3>
-    <div class="intro">
-      <div class="frame">
-        <img src="img/pusht_0.png" width="896" height="896" alt="A Push-T frame: a grey T-shaped block, a small blue agent dot and a green T-shaped goal outline.">
-        <b style="left:66%; top:30.7%; transform:translateY(-50%); color:var(--agent)">agent</b>
-        <b style="left:13%; top:43%">block</b>
-        <b style="left:61%; top:66.7%; transform:translateY(-50%); color:var(--ang)">goal</b>
-      </div>
-      <div>
-        <p>The agent pushes the T block onto the goal.</p>
-        <p style="margin:0">
-          LeWM is a JEPA world model trained from pixels and actions, with no state labels. Its predictor sees
-          each frame only as <i>z</i>, a 192-d projection of the encoder's <code>[CLS]</code> token.
-        </p>
-      </div>
-    <svg class="pipeline" viewBox="0 0 500 96" role="img" aria-label="Three frames go through the ViT-Tiny encoder to give three latents. The predictor takes the three latents and three actions and outputs the next latent.">
-      <defs>
-        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/>
-        </marker>
-      </defs>
-      <g font-family="Fira Sans, system-ui, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle">
-        <text x="26" y="62">3</text><text x="26" y="80">frames</text>
-        <rect x="72" y="46" width="92" height="42" fill="#fff" stroke="#1c2430" stroke-width="1.6"/>
-        <text x="118" y="64">ViT-Tiny</text><text x="118" y="81">encoder</text>
-        <text x="237" y="72" font-style="italic">z<tspan font-size="10" dy="4">t−2</tspan><tspan dy="-4" font-style="normal">, </tspan>z<tspan font-size="10" dy="4">t−1</tspan><tspan dy="-4" font-style="normal">, </tspan>z<tspan font-size="10" dy="4">t</tspan></text>
-        <rect x="330" y="46" width="96" height="42" fill="#fff" stroke="#1c2430" stroke-width="1.6"/>
-        <text x="378" y="72">predictor</text>
-        <text x="378" y="16">3 actions</text>
-        <text x="488" y="72" font-style="italic">ẑ<tspan font-size="10" dy="4">t+1</tspan></text>
-      </g>
-      <g stroke="#1c2430" stroke-width="1.6" fill="none" marker-end="url(#ah)">
-        <path d="M52 67 H70"/><path d="M164 67 H190"/><path d="M286 67 H328"/><path d="M426 67 H464"/><path d="M378 23 V44"/>
-      </g>
-    </svg>
+<section class="wrap" id="setup">
+  <h2>Setup</h2>
+  <div class="beside">
+    <div class="frame">
+      <img src="img/pusht_0.png" width="896" height="896" alt="A Push-T frame: a grey T-shaped block, a small blue agent dot and a green T-shaped goal outline.">
+      <b style="left:66%; top:30.7%; transform:translateY(-50%); color:var(--agent)">agent</b>
+      <b style="left:13%; top:43%">block</b>
+      <b style="left:61%; top:66.7%; transform:translateY(-50%); color:var(--ang)">goal</b>
+    </div>
+    <div>
+      <p>
+        In Push-T (<a href="#ref-chi2023">Chi et al., 2023</a>) an agent, the blue circle, pushes a grey
+        T-shaped block to a green goal region.
+      </p>
+      <p>
+        LeWM (<a href="#ref-maes2026">Maes et al., 2026</a>) pairs a ViT-Tiny encoder with an action-conditioned
+        transformer predictor, trained from frames and actions with no state labels. The predictor sees each
+        frame only as <i>z</i>, a 192-d projection of the encoder's <code>[CLS]</code> token.
+      </p>
+  <svg class="pipeline" viewBox="0 0 500 96" role="img" aria-label="Three frames go through the ViT-Tiny encoder to give three latents. The predictor takes the three latents and three actions and outputs the next latent.">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="#1c2430"/>
+      </marker>
+    </defs>
+    <g font-family="Fira Sans, system-ui, sans-serif" font-size="16" fill="#1c2430" text-anchor="middle">
+      <text x="26" y="62">3</text><text x="26" y="80">frames</text>
+      <rect x="72" y="46" width="92" height="42" fill="#fff" stroke="#1c2430" stroke-width="1.6"/>
+      <text x="118" y="64">ViT-Tiny</text><text x="118" y="81">encoder</text>
+      <text x="237" y="72" font-style="italic">z<tspan font-size="10" dy="4">t−2</tspan><tspan dy="-4" font-style="normal">, </tspan>z<tspan font-size="10" dy="4">t−1</tspan><tspan dy="-4" font-style="normal">, </tspan>z<tspan font-size="10" dy="4">t</tspan></text>
+      <rect x="330" y="46" width="96" height="42" fill="#fff" stroke="#1c2430" stroke-width="1.6"/>
+      <text x="378" y="72">predictor</text>
+      <text x="378" y="16">3 actions</text>
+      <text x="488" y="72" font-style="italic">ẑ<tspan font-size="10" dy="4">t+1</tspan></text>
+    </g>
+    <g stroke="#1c2430" stroke-width="1.6" fill="none" marker-end="url(#ah)">
+      <path d="M52 67 H70"/><path d="M164 67 H190"/><path d="M286 67 H328"/><path d="M426 67 H464"/><path d="M378 23 V44"/>
+    </g>
+  </svg>
     </div>
   </div>
-  <div class="wrap cols">
+  <div class="cols">
     <div>
-      <h3>Six checkpoints, off-policy data</h3>
-      <ul>
-        <li>The released checkpoint (96% planning success) and five retrained seeds (94 ± 4%).</li>
-        <li>Expert data: 2.3M frames from an expert policy. Agent and block states are correlated.</li>
-        <li>Off-policy data: 100,000 renders with agent, block and angle sampled independently.</li>
-      </ul>
+      <h3>Six checkpoints</h3>
+      <p>
+        To distinguish structural properties of the learned representation from artifacts of a single training
+        run, we evaluate the weights provided by the authors (LeWM<sub>orig</sub>, 96% planning success) and
+        five models retrained with distinct random seeds (94 ± 4%).
+      </p>
+      <h3>Expert and off-policy data</h3>
+      <p>
+        The expert dataset released alongside DINO-WM (<a href="#ref-zhou2025">Zhou et al., 2025</a>) has 2.3M
+        frames from a competent policy, so the probed state variables are strongly correlated. Our off-policy
+        dataset is 100,000 static states rendered by the simulator, with agent position, block position and
+        block angle each drawn independently and uniformly.
+      </p>
+    </div>
+    <div>
+      <h3>Counterfactual pairs</h3>
       <div class="pair">
         <img src="img/pair_a.png" width="896" height="896" alt="First frame of a counterfactual pair.">
         <img src="img/pair_b.png" width="896" height="896" alt="Second frame of the pair: the same state with only the block angle changed.">
-        <p><strong>Counterfactual pairs.</strong> Two frames that differ in one variable, here block angle. 4,096 to fit, 1,024 held out.</p>
       </div>
-    </div>
-
-    <div>
-      <h3>Method</h3>
-      <ol>
-        <li><strong>Probe.</strong> Linear probes on <code>[CLS]</code> after every attention and MLP write.</li>
-        <li><strong>Ablate.</strong> Replace one write to <code>[CLS]</code> with its mean. Score the same probes.</li>
-        <li><strong>Find a subspace.</strong> Top singular vectors of pair differences: rank 4 in the pointer head's write, rank 12 in layer-12 <code>[CLS]</code>.</li>
-        <li><strong>Steer (donor-free).</strong> An MLP maps a numeric target and the source's prior-layer <code>[CLS]</code> to subspace coordinates.</li>
-        <li><strong>Roll out.</strong> Edit three context latents, then run the predictor four steps unedited.</li>
-      </ol>
+      <p style="margin-top:12px">
+        The source is a stored off-policy frame. The donor is a newly rendered frame with only one state
+        variable modified, here block angle. 4,096 training pairs, 1,024 held-out evaluation pairs.
+      </p>
     </div>
   </div>
+</section>
+
+<div class="band">
+<section class="wrap" id="method">
+  <h2>Method</h2>
+  <ol class="steps">
+    <li><details>
+      <summary><strong>Probe.</strong> Linear probes on <code>[CLS]</code> after every attention and MLP write.</summary>
+      <p>
+        Following <a href="#ref-elhage2021">Elhage et al. (2021)</a>, we view the <code>[CLS]</code> residual
+        stream as a sum of per-block updates:
+      </p>
+      <p class="eq"><i>h</i><sup>(ℓ)</sup> = <i>h</i><sup>(ℓ−1)</sup> + <i>a</i><sup>(ℓ)</sup> + <i>m</i><sup>(ℓ)</sup></p>
+      <p>
+        where <i>a</i><sup>(ℓ)</sup> is the attention write and <i>m</i><sup>(ℓ)</sup> the MLP write of block ℓ.
+        The attention write also decomposes over the three heads of each block. Probes are OLS linear
+        regressions scored by normalized MSE (NMSE) on z-scored targets: 0 is perfect, ≈ 1 is uninformative.
+        Block angle is probed as [sin <i>θ</i>, cos <i>θ</i>].
+      </p>
+    </details></li>
+    <li><details>
+      <summary><strong>Ablate.</strong> Replace one write to <code>[CLS]</code> with its mean. Score the same probes.</summary>
+      <p>
+        We replace a write's <code>[CLS]</code> contribution with its cached training mean and measure the
+        effect on held-out probes, at four granularities: a single head's write, a block's full attention
+        write, a block's MLP write, or every <code>[CLS]</code> write up to and including block ℓ. Patch tokens
+        are never perturbed.
+      </p>
+    </details></li>
+    <li><details>
+      <summary><strong>Find a subspace.</strong> Top singular vectors of pair differences: rank 4 in the pointer head's write, rank 12 in layer-12 <code>[CLS]</code>.</summary>
+      <p>
+        Take the <code>[CLS]</code> vector at a chosen site for both sides of each of the 4,096 counterfactual
+        training pairs. Mean-center the paired differences, stack them in a matrix
+        <i>D</i> ∈ ℝ<sup>4096×192</sup> and take its top-<i>r</i> right singular vectors as an orthonormal
+        basis <i>B</i> ∈ ℝ<sup>192×<i>r</i></sup>. No probe or state labels are used beyond pair construction.
+        The basis is refit per checkpoint.
+      </p>
+    </details></li>
+    <li><details>
+      <summary><strong>Steer (donor-free).</strong> An MLP maps a numeric target and the source's prior-layer <code>[CLS]</code> to subspace coordinates.</summary>
+      <p>
+        A subspace edit replaces the <code>[CLS]</code>'s coordinates inside the basis with target coordinates
+        <i>c</i>, leaving the orthogonal complement untouched:
+      </p>
+      <p class="eq"><i>h</i><sup>(ℓ)</sup> ← <i>h</i><sup>(ℓ)</sup> + (<i>c</i> − <i>h</i><sup>(ℓ)</sup> · <i>B</i>) · <i>B</i><sup>⊤</sup></p>
+      <p>
+        The oracle reads <i>c</i> from an encoded donor frame,
+        <i>c</i> = <i>h</i><sup>(ℓ)</sup><sub>donor</sub> · <i>B</i>. The donor-free controller is a
+        two-hidden-layer MLP that maps the numeric target and the standardized prior-layer source
+        <code>[CLS]</code> to <i>c</i>, trained by MSE against donor coordinates from the training pairs.
+      </p>
+    </details></li>
+    <li><details>
+      <summary><strong>Roll out.</strong> Edit three context latents, then run the predictor four steps unedited.</summary>
+      <p>
+        For each held-out source–counterfactual pair, two Push-T simulators receive the same contiguous expert
+        action sequence. At each of three observed warmup frames the controller edits the source
+        <code>[CLS]</code>. These three edited latents seed the predictor context, so no counterfactual image
+        is encoded on the steered path. We measure progress along the source→counterfactual latent
+        displacement, and decode each predicted latent to state to compare it with the counterfactual
+        simulator.
+      </p>
+    </details></li>
+  </ol>
+</section>
 </div>
 
 <section class="wrap finding" id="finding-1">
   <h2><span class="n">1</span>Expert data inflates early agent probes</h2>
-  <figure class="full">
+  <p>
+    We fit linear probes at every write site, from the learned <code>[CLS]</code> embedding through the
+    projected latent <i>z</i>, to localize where each state variable becomes accessible. Agent position and, to
+    a lesser extent, block angle are substantially more accessible on expert data than off-policy, so we use
+    the off-policy data for the causal analyses that follow.
+  </p>
+  <figure>
     <img src="img/probes.svg" width="765" height="255" alt="Probe NMSE by encoder layer for agent position, block position and block angle, on off-policy data (solid) and expert data (dashed). For agent position the expert curve sits far below the off-policy curve until about layer 11.">
+    <figcaption>Layer-wise probe NMSE for LeWM<sub>orig</sub>. 0 is perfect, 1 is chance.</figcaption>
   </figure>
   <ul>
-    <li>NMSE: 0 is perfect, 1 is chance.</li>
-    <li>At layer 1 the released checkpoint's agent probe scores 0.56 on expert frames, 1.00 off-policy. The gap closes at layer 11.</li>
+    <li>At layer 1 the agent probe scores 0.56 on expert frames, 1.00 off-policy. The gap closes at layer 11.</li>
     <li>Block position decodes equally well on both.</li>
   </ul>
 </section>
 
 <section class="wrap finding" id="finding-2">
   <h2><span class="n">2</span>One attention head writes agent position</h2>
+  <p>
+    Layer-wise probes show a sharp, single-layer drop in agent-position NMSE between blocks 8 and 12, with the
+    precise depth varying across initializations. In each model, mean-ablating one attention head at that depth
+    eliminates the agent-position signal.
+  </p>
   <div class="row">
     <img style="flex:98" src="img/cliffs.svg" width="278" height="238" alt="Agent probe NMSE by encoder layer for six checkpoints. Each curve drops sharply to near zero somewhere between layers 8 and 12.">
     <img style="flex:106" src="img/head_ablation.svg" width="300" height="238" alt="Agent probe NMSE for six checkpoints: intact and with another head ablated it stays near zero; with the pointer head ablated it rises above chance.">
@@ -263,28 +365,56 @@
   <ul>
     <li>Mean-ablating the pointer head's write takes the agent probe from below 0.07 to above 1 in all six checkpoints. Ablating another head in its layer leaves it at 0.08 or below.</li>
     <li>The head puts 96 to 98% of its attention on the 3 to 4 patches under the agent (uniform: 1.4%).</li>
-    <li>Each checkpoint has one primary pointer head, in layers 8 to 12.</li>
+    <li>Patching the head's write from a donor frame steers agent position. Patching either of the other two heads at the same layer has no detectable effect.</li>
   </ul>
+  <details class="more">
+    <summary>The pointer head in each checkpoint</summary>
+    <p class="tcap">Agent probe NMSE on held-out off-policy frames under mean ablation, and share of <code>[CLS]</code>-to-patch attention on patches overlapping the agent.</p>
+    <div class="scroll">
+    <table>
+      <thead>
+        <tr><th></th><th></th><th class="grp" colspan="3">Probe NMSE, head ablated</th><th class="grp" colspan="2">Attention on agent (%)</th></tr>
+        <tr><th>Checkpoint</th><th>Head</th><th>none</th><th>primary</th><th>other (max)</th><th>primary head</th><th>other heads</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>LeWM<sub>orig</sub></td><td><i>a</i><sup>(11)</sup><sub>1</sub></td><td>0.062</td><td>1.215</td><td>0.064</td><td>96.3</td><td>4.3</td></tr>
+        <tr><td>LeWM<sub>1</sub></td><td><i>a</i><sup>(11)</sup><sub>3</sub></td><td>0.065</td><td>1.142</td><td>0.073</td><td>96.9</td><td>3.7</td></tr>
+        <tr><td>LeWM<sub>2</sub></td><td><i>a</i><sup>(12)</sup><sub>3</sub></td><td>0.054</td><td>1.039</td><td>0.082</td><td>98.4</td><td>15.1</td></tr>
+        <tr><td>LeWM<sub>3</sub></td><td><i>a</i><sup>(8)</sup><sub>1</sub></td><td>0.053</td><td>1.237</td><td>0.054</td><td>98.1</td><td>2.9</td></tr>
+        <tr><td>LeWM<sub>4</sub></td><td><i>a</i><sup>(10)</sup><sub>2</sub></td><td>0.060</td><td>1.206</td><td>0.066</td><td>98.2</td><td>4.4</td></tr>
+        <tr><td>LeWM<sub>5</sub></td><td><i>a</i><sup>(9)</sup><sub>2</sub></td><td>0.059</td><td>1.284</td><td>0.065</td><td>98.4</td><td>2.9</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </details>
 </section>
 
 <section class="wrap finding" id="finding-3">
   <h2><span class="n">3</span>Block codes are distributed: a planar position core, a position-dependent angle ring</h2>
+  <p>
+    In contrast to the agent, isolated mean ablations of individual MLP or attention writes have only a minor
+    impact on block decodability in <i>z</i>, but cumulative ablations drive probe error above chance. The
+    rank-12 subspaces for block position and block angle largely span one shared scene subspace, while the
+    agent-pointer head's write is near-orthogonal to both.
+  </p>
   <div class="row" style="align-items:flex-start">
-    <img style="flex:120" src="img/ablation.svg" width="340" height="221" alt="Rise in probe NMSE by encoder layer when ablating all writes up to a layer (solid) versus the largest single write (dashed), for block angle and block position. Only the cumulative ablation rises.">
+    <figure style="flex:120">
+      <img src="img/ablation.svg" width="340" height="221" alt="Rise in probe NMSE by encoder layer when ablating all writes up to a layer (solid) versus the largest single write (dashed), for block angle and block position. Only the cumulative ablation rises.">
+      <figcaption>Mean-ablating <code>[CLS]</code> writes, by layer. Mean over the six checkpoints.</figcaption>
+    </figure>
     <div style="flex:146">
-      <p>Single-write ablations barely change the block probes. Cumulative ablation pushes them past chance.</p>
       <table>
-        <thead><tr><th>code</th><th>closure</th><th>implied shape</th></tr></thead>
+        <thead><tr><th>Code</th><th>Closure</th><th>Implied shape</th></tr></thead>
         <tbody>
-          <tr><td class="agent">agent write</td><td>0.98 – 1.00</td><td>planar</td></tr>
-          <tr><td class="pos">block position</td><td>0.94 – 1.00</td><td>planar</td></tr>
-          <tr><td class="ang">block angle</td><td>0.23 – 0.28</td><td>circular</td></tr>
+          <tr><td class="agent">agent write</td><td>0.98–1.00</td><td>planar</td></tr>
+          <tr><td class="pos">block position</td><td>0.94–1.00</td><td>planar</td></tr>
+          <tr><td class="ang">block angle</td><td>0.23–0.28</td><td>circular</td></tr>
         </tbody>
       </table>
-      <p class="note">closure: 1 is an open curve, 0 a closed loop</p>
+      <p class="note">Closure: endpoint gap of the binned mean-code curve over its extent. 1 is an open curve, 0 a closed loop.</p>
     </div>
   </div>
-  <figure class="full">
+  <figure>
     <img src="img/rings.png" width="2339" height="538" alt="Four scatter plots of the block angle code, one per quadrant of block position, coloured by block angle. In each the points form a ring, and the ring differs between quadrants.">
     <figcaption>Angle code on its fitted sin/cos plane, split by quadrant of block position (shared axes). Line: mean code in successive angle bins.</figcaption>
   </figure>
@@ -292,10 +422,36 @@
     <li>Block subspaces overlap 0.65 to 0.74 in mean cos<sup>2</sup> of principal angles. Random subspaces overlap 0.05, and the agent write 0.06 to 0.14.</li>
     <li>Per-quadrant sin and cos fits roughly double the pooled <i>R</i><sup>2</sup>.</li>
   </ul>
+  <details class="more">
+    <summary>Single-feature fits and closure for each code</summary>
+    <p class="tcap">Single-feature <i>R</i><sup>2</sup>: held-out fit of the code from the coordinate itself (lin), or from its sin or cos after rescaling its range onto [0, 2π]. Indented rows recompute the angle cells within each quadrant of block position. Cells are min–max over the six checkpoints.</p>
+    <div class="scroll">
+  <table>
+    <thead>
+      <tr><th></th><th class="grp" colspan="3">Single-feature <i>R</i><sup>2</sup></th><th></th><th></th></tr>
+      <tr><th>Causal code</th><th>lin</th><th>sin</th><th>cos</th><th>Closure</th><th>Implied shape</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="agent">Agent write, <i>r</i> = 4</td><td>0.36–0.39</td><td>0.28–0.30</td><td>0.02–0.04</td><td>0.98–1.00</td><td>planar</td></tr>
+      <tr><td class="pos">Block position, <i>r</i> = 12</td><td>0.14–0.15</td><td>0.11</td><td>0.04–0.05</td><td>0.94–1.00</td><td>planar</td></tr>
+      <tr><td class="ang">Block angle, <i>r</i> = 12</td><td>0.05–0.09</td><td>0.07–0.12</td><td>0.07–0.13</td><td>0.23–0.28</td><td>circular</td></tr>
+      <tr><td class="sub">block in upper-left</td><td>0.14–0.19</td><td>0.17–0.26</td><td>0.17–0.21</td><td>0.24–0.30</td><td></td></tr>
+      <tr><td class="sub">block in upper-right</td><td>0.11–0.13</td><td>0.15–0.18</td><td>0.20–0.25</td><td>0.20–0.24</td><td></td></tr>
+      <tr><td class="sub">block in lower-left</td><td>0.09–0.12</td><td>0.15–0.22</td><td>0.17–0.23</td><td>0.22–0.27</td><td></td></tr>
+      <tr><td class="sub">block in lower-right</td><td>0.08–0.12</td><td>0.15–0.20</td><td>0.20–0.27</td><td>0.18–0.24</td><td></td></tr>
+    </tbody>
+  </table>
+  </div>
+  </details>
 </section>
 
 <section class="wrap finding" id="finding-4">
   <h2><span class="n">4</span>Low-rank edits steer all three variables and persist through rollout</h2>
+  <p>
+    Each edit replaces the <code>[CLS]</code> coordinates inside the rank-4 (agent) or rank-12 (block)
+    subspace. The controller computes the new coordinates from a numeric target and the source's prior-layer
+    <code>[CLS]</code>. The oracle copies them from an encoded donor frame.
+  </p>
   <div class="row">
     <img style="flex:196" src="img/steer_overlay.svg" width="556" height="198" alt="Three frames, one per steered variable. In each, the state decoded before the edit is drawn pale, the state decoded after the edit is drawn solid, and the numeric target is a dashed outline, with an arrow from before to after. The agent lands close to its target, the block moves most of the way to its target position, and the block rotates to its target angle.">
     <figure style="flex:72">
@@ -303,6 +459,14 @@
       <figcaption>Decoded by linear probes.</figcaption>
     </figure>
   </div>
+  <p>
+    We evaluate the controllers in 256 held-out physical branches per checkpoint and quantity (4,608
+    trajectories total): three context latents are edited, then the predictor runs four steps.
+  </p>
+  <p>
+    The donor-frame reference has no edit. The counterfactual simulator's own frames are encoded and rolled
+    out, so its decoded error comes from the predictor and the probe readout alone.
+  </p>
   <div class="row">
     <img style="flex:126" src="img/progress.svg" width="357" height="210" alt="Latent progress against predictor steps after the last edit, axis from 50 to 100 percent. Agent position stays near 96 percent; block angle and block position rise from the mid 70s to about 80 percent, just under the dashed oracle lines.">
     <div style="flex:140">
@@ -312,57 +476,104 @@
         <div><strong class="pos">80.1%</strong><span class="sd pos" style="font-weight:400">±2.2</span>block position, rank 12</div>
         <div><strong class="ang">81.8%</strong><span class="sd ang" style="font-weight:400">±2.3</span>block angle, rank 12</div>
       </div>
-      <p class="note">0% is the source latent, 100% the donor.<br>Mean ± SD of six checkpoints.</p>
+      <p class="note">0% is the source latent, 100% the donor latent.<br>Mean ± SD of six checkpoints.</p>
     </div>
   </div>
   <ul>
-    <li>The controller sees a numeric target and the source <code>[CLS]</code>. The oracle copies its coordinates from an encoded donor frame.</li>
+    <li>Block progress rises from 73% (position) and 75% (angle) at the last edited frame to 80% and 82% at step four. The oracle reaches 85% and 84%.</li>
     <li>Without the source <code>[CLS]</code>, one-step block edits cause 2 to 4 times the collateral change.</li>
-    <li>Decoded error at step four, steered vs an encoded donor frame: agent 50 vs 48 px, block 22 vs 16 px, angle 14° vs 9°.</li>
+    <li>Decoded error at step four, controller vs donor-frame reference: agent 50 vs 48 px, block 22 vs 16 px, angle 14° vs 9°. The difference is what the edit adds.</li>
   </ul>
+  <details class="more">
+    <summary>Full rollout table</summary>
+    <p class="tcap">Mean ± SD over six checkpoints, 256 held-out branches per checkpoint and quantity. <i>h</i> = 0 is the final edited warmup frame and <i>h</i> = 4 the fourth autoregressive prediction. The donor-frame reference is evaluation-only and quantifies predictor/readout error.</p>
+    <div class="scroll">
+  <table>
+    <thead>
+      <tr><th></th><th></th><th class="grp" colspan="2">Latent progress (%)</th><th class="grp" colspan="2">Target error</th></tr>
+      <tr><th>Quantity</th><th>Warmup coefficients</th><th><i>h</i> = 0</th><th><i>h</i> = 4</th><th><i>h</i> = 0</th><th><i>h</i> = 4</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="pos">Block position (px)</td><td>Controller</td><td>73.2 ± 2.3</td><td>80.1 ± 2.2</td><td>20.2 ± 2.9</td><td>21.7 ± 2.6</td></tr>
+      <tr><td></td><td>Oracle coeff.</td><td>78.0 ± 1.6</td><td>85.0 ± 1.4</td><td>18.5 ± 1.2</td><td>20.2 ± 2.4</td></tr>
+      <tr><td></td><td>Donor-frame ref.</td><td>–</td><td>–</td><td>9.8 ± 1.2</td><td>15.9 ± 2.9</td></tr>
+      <tr class="sep"><td class="ang">Block angle (°)</td><td>Controller</td><td>75.1 ± 2.0</td><td>81.8 ± 2.3</td><td>14.9 ± 3.8</td><td>14.3 ± 5.0</td></tr>
+      <tr><td></td><td>Oracle coeff.</td><td>77.8 ± 1.6</td><td>84.0 ± 1.9</td><td>14.7 ± 3.4</td><td>13.5 ± 4.1</td></tr>
+      <tr><td></td><td>Donor-frame ref.</td><td>–</td><td>–</td><td>4.6 ± 1.6</td><td>8.8 ± 4.3</td></tr>
+      <tr class="sep"><td class="agent">Agent position (px)</td><td>Controller</td><td>94.7 ± 2.4</td><td>96.5 ± 1.8</td><td>35.6 ± 2.6</td><td>49.7 ± 2.2</td></tr>
+      <tr><td></td><td>Oracle coeff.</td><td>93.8 ± 2.6</td><td>95.0 ± 2.2</td><td>35.8 ± 2.5</td><td>50.1 ± 2.2</td></tr>
+      <tr><td></td><td>Donor-frame ref.</td><td>–</td><td>–</td><td>34.0 ± 2.5</td><td>48.3 ± 1.3</td></tr>
+    </tbody>
+  </table>
+  </div>
+  </details>
+  <details class="more">
+    <summary>One rollout, step by step</summary>
+    <figure>
+      <img src="img/rollout_contact.png" width="1500" height="1187" alt="A grid of Push-T frames: columns are predictor steps 0 to 4, rows are the counterfactual simulator, the encoded-target reference, the oracle-coefficient edit and the controller edit. In the two edited rows the block reaches the target region but is rotated relative to the simulator.">
+      <figcaption>A contact-selected block-position intervention (LeWM<sub>orig</sub>), <i>h</i> = 0, …, 4. The top row is the ground-truth counterfactual simulator; the remaining rows render states decoded from the encoded-target reference (the donor-frame reference), oracle-coefficient edit, and controller edit. Both the oracle and controller rollouts exhibit significant off-target rotation of the T.</figcaption>
+    </figure>
+  </details>
+</section>
+
+<section class="wrap" id="discussion">
+  <h2>Discussion</h2>
+  <p>
+    Across Push-T-trained LeWM checkpoints, we find diversity in the ways internal representations are
+    organized. Even the superficially analogous block and agent positions, although both contain a planar core,
+    differ substantially in how they enter the <code>[CLS]</code> token's representation. Block position's
+    gradual entry is deeply entangled with other internal representations while the agent write is nearly pure.
+    In contrast, the picture of a circular code for angle appears most clearly when binning by location, a
+    finding that suggests not a single position-invariant circular representation but rather multiple circular
+    representations for different block positions.
+  </p>
 </section>
 
 <section class="wrap" id="limits">
   <h2>Limits</h2>
   <p>
     Push-T only. ViT-Tiny has three heads per layer. Ablations replace <code>[CLS]</code> writes, so they show
-    where information enters <code>[CLS]</code>, not where it is computed. Rollouts rarely include agent-block
+    where information enters <code>[CLS]</code>, not where it is computed. Block edits are partial: about 80%
+    latent progress, with off-target rotation in the rollout above. Rollouts rarely include agent-block
     contact.
   </p>
 </section>
 
 <section class="wrap" id="cite">
   <h2>Cite</h2>
-<pre>@inproceedings{justus2026causal,
+  <div class="cite">
+<pre id="bibtex">@inproceedings{justus2026causal,
   title     = {Causal World-State Representations in LeWorldModel},
   author    = {Justus, Roy},
   booktitle = {NeurIPS 2026 Workshop on Interpretability as a Science},
   year      = {2026}
 }</pre>
+    <button type="button" class="copy" data-target="bibtex">Copy</button>
+  </div>
 </section>
 
 <section class="wrap" id="references">
   <h2>References</h2>
   <ul class="refs">
-    <li>Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent, Michael Rabbat, Yann LeCun, and Nicolas Ballas. Self-supervised learning from images with a joint-embedding predictive architecture. In <i>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</i>, pages 15619–15629, 2023.</li>
-    <li>Mahmoud Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes, Mojtaba Komeili, Matthew Muckley, Ammar Rizvi, Claire Roberts, Koustuv Sinha, Artem Zholus, Sergio Arnaud, Abha Gejji, Ada Martin, Francois Robert Hogan, Daniel Dugas, Piotr Bojanowski, Vasil Khalidov, Patrick Labatut, Francisco Massa, Marc Szafraniec, Kapil Krishnakumar, Yong Li, Xiaodong Ma, Sarath Chandar, Franziska Meier, Yann LeCun, Michael Rabbat, and Nicolas Ballas. V-JEPA 2: Self-supervised video models enable understanding, prediction and planning. <i>arXiv preprint <a href="https://arxiv.org/abs/2506.09985">arXiv:2506.09985</a></i>, 2025.</li>
-    <li>Randall Balestriero and Yann LeCun. LeJEPA: Provable and scalable self-supervised learning without the heuristics. <i>arXiv preprint <a href="https://arxiv.org/abs/2511.08544">arXiv:2511.08544</a></i>, 2025.</li>
-    <li>Guus Bouwens. Causal state variables in V-JEPA 2 latents: Discovery, intervention, and portability. In <i>Mechanistic Interpretability Workshop at ICML</i>, 2026. <a href="https://openreview.net/forum?id=CC5xKstwmf">openreview.net/forum?id=CC5xKstwmf</a>.</li>
-    <li>Cheng Chi, Siyuan Feng, Yilun Du, Zhenjia Xu, Eric Cousineau, Benjamin CM Burchfiel, and Shuran Song. Diffusion Policy: Visuomotor Policy Learning via Action Diffusion. In <i>Proceedings of Robotics: Science and Systems</i>, Daegu, Republic of Korea, July 2023. <a href="https://doi.org/10.15607/RSS.2023.XIX.026">doi:10.15607/RSS.2023.XIX.026</a>.</li>
-    <li>Nelson Elhage, Neel Nanda, Catherine Olsson, Tom Henighan, Nicholas Joseph, Ben Mann, Amanda Askell, Yuntao Bai, Anna Chen, Tom Conerly, Nova DasSarma, Dawn Drain, Deep Ganguli, Zac Hatfield-Dodds, Danny Hernandez, Andy Jones, Jackson Kernion, Liane Lovitt, Kamal Ndousse, Dario Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish, and Chris Olah. A mathematical framework for transformer circuits. <i>Transformer Circuits Thread</i>, 2021. <a href="https://transformer-circuits.pub/2021/framework/index.html">transformer-circuits.pub/2021/framework/index.html</a>.</li>
-    <li>Joshua Engels, Eric J. Michaud, Isaac Liao, Wes Gurnee, and Max Tegmark. Not all language model features are one-dimensionally linear. In <i>International Conference on Learning Representations</i>, 2025. <a href="https://openreview.net/forum?id=d63a4AM4hb">openreview.net/forum?id=d63a4AM4hb</a>.</li>
-    <li>Rio Alexa Fear, Payel Mukhopadhyay, Michael McCabe, Alberto Bietti, and Miles Cranmer. Physics steering: Causal control of cross-domain concepts in a physics foundation model, 2025. <a href="https://arxiv.org/abs/2511.20798">arxiv.org/abs/2511.20798</a>.</li>
-    <li>Pete Florence, Corey Lynch, Andy Zeng, Oscar A Ramirez, Ayzaan Wahid, Laura Downs, Adrian Wong, Johnny Lee, Igor Mordatch, and Jonathan Tompson. Implicit behavioral cloning. In Aleksandra Faust, David Hsu, and Gerhard Neumann, editors, <i>Proceedings of the 5th Conference on Robot Learning</i>, volume 164 of <i>Proceedings of Machine Learning Research</i>, pages 158–168. PMLR, 08–11 Nov 2022. <a href="https://proceedings.mlr.press/v164/florence22a.html">proceedings.mlr.press/v164/florence22a.html</a>.</li>
-    <li>Sonia Joseph, Quentin Garrido, Randall Balestriero, Matthew Kowal, Thomas Fel, Shahab Bakhtiari, Blake Aaron Richards, and Michael Rabbat. Interpreting physics in video world models. In <i>Proceedings of the 43rd International Conference on Machine Learning</i>, volume 306 of <i>Proceedings of Machine Learning Research</i>, pages 54687–54724. PMLR, 2026. <a href="https://proceedings.mlr.press/v306/joseph26a.html">proceedings.mlr.press/v306/joseph26a.html</a>.</li>
-    <li>Yann LeCun. A path towards autonomous machine intelligence. OpenReview, 2022. <a href="https://openreview.net/pdf?id=BZ5a1r-kVsf">openreview.net/pdf?id=BZ5a1r-kVsf</a>. Version 0.9.2, 2022-06-27.</li>
-    <li>Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun, and Randall Balestriero. LeWorldModel: Stable end-to-end joint-embedding predictive architecture from pixels, 2026. <a href="https://arxiv.org/abs/2603.19312">arxiv.org/abs/2603.19312</a>.</li>
-    <li>Kevin Meng, David Bau, Alex Andonian, and Yonatan Belinkov. Locating and editing factual associations in GPT. In <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, 2022.</li>
-    <li>Vincent Micheli, Eloi Alonso, and François Fleuret. Transformers are sample-efficient world models. In <i>The Eleventh International Conference on Learning Representations</i>, 2023. <a href="https://openreview.net/forum?id=vhFu1Acb0xb">openreview.net/forum?id=vhFu1Acb0xb</a>.</li>
-    <li>Neel Nanda, Andrew Lee, and Martin Wattenberg. Emergent linear representations in world models of self-supervised sequence models. In Yonatan Belinkov, Sophie Hao, Jaap Jumelet, Najoung Kim, Arya McCarthy, and Hosein Mohebbi, editors, <i>Proceedings of the 6th BlackboxNLP Workshop: Analyzing and Interpreting Neural Networks for NLP</i>, pages 16–30, Singapore, December 2023. Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2023.blackboxnlp-1.2">doi:10.18653/v1/2023.blackboxnlp-1.2</a>. <a href="https://aclanthology.org/2023.blackboxnlp-1.2/">aclanthology.org/2023.blackboxnlp-1.2/</a>.</li>
-    <li>Nina Rimsky, Nick Gabrieli, Julian Schulz, Meg Tong, Evan Hubinger, and Alexander Turner. Steering Llama 2 via contrastive activation addition. In <i>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</i>, pages 15504–15522, Bangkok, Thailand, August 2024. Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2024.acl-long.828">doi:10.18653/v1/2024.acl-long.828</a>. <a href="https://aclanthology.org/2024.acl-long.828/">aclanthology.org/2024.acl-long.828/</a>.</li>
-    <li>Jesse Vig, Sebastian Gehrmann, Yonatan Belinkov, Sharon Qian, Daniel Nevo, Yaron Singer, and Stuart Shieber. Investigating gender bias in language models using causal mediation analysis. In <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, 2020.</li>
-    <li>Gaoyue Zhou, Hengkai Pan, Yann LeCun, and Lerrel Pinto. DINO-WM: World models on pre-trained visual features enable zero-shot planning. In <i>Proceedings of the 42nd International Conference on Machine Learning</i>, volume 267 of <i>Proceedings of Machine Learning Research</i>, pages 79115–79135. PMLR, 2025. <a href="https://proceedings.mlr.press/v267/zhou25t.html">proceedings.mlr.press/v267/zhou25t.html</a>.</li>
-    <li>Andy Zou, Long Phan, Sarah Chen, James Campbell, Phillip Guo, Richard Ren, Alexander Pan, Xuwang Yin, Mantas Mazeika, Ann-Kathrin Dombrowski, Shashwat Goel, Nathaniel Li, Michael J. Byun, Zifan Wang, Alex Mallen, Steven Basart, Sanmi Koyejo, Dawn Song, Matt Fredrikson, J. Zico Kolter, and Dan Hendrycks. Representation engineering: A top-down approach to AI transparency, 2023. <a href="https://arxiv.org/abs/2310.01405">arxiv.org/abs/2310.01405</a>.</li>
+    <li id="ref-assran2023">Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent, Michael Rabbat, Yann LeCun, and Nicolas Ballas. Self-supervised learning from images with a joint-embedding predictive architecture. In <i>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</i>, pages 15619–15629, 2023.</li>
+    <li id="ref-assran2025">Mahmoud Assran, Adrien Bardes, David Fan, Quentin Garrido, Russell Howes, Mojtaba Komeili, Matthew Muckley, Ammar Rizvi, Claire Roberts, Koustuv Sinha, Artem Zholus, Sergio Arnaud, Abha Gejji, Ada Martin, Francois Robert Hogan, Daniel Dugas, Piotr Bojanowski, Vasil Khalidov, Patrick Labatut, Francisco Massa, Marc Szafraniec, Kapil Krishnakumar, Yong Li, Xiaodong Ma, Sarath Chandar, Franziska Meier, Yann LeCun, Michael Rabbat, and Nicolas Ballas. V-JEPA 2: Self-supervised video models enable understanding, prediction and planning. <i>arXiv preprint <a href="https://arxiv.org/abs/2506.09985">arXiv:2506.09985</a></i>, 2025.</li>
+    <li id="ref-balestriero2025">Randall Balestriero and Yann LeCun. LeJEPA: Provable and scalable self-supervised learning without the heuristics. <i>arXiv preprint <a href="https://arxiv.org/abs/2511.08544">arXiv:2511.08544</a></i>, 2025.</li>
+    <li id="ref-bouwens2026">Guus Bouwens. Causal state variables in V-JEPA 2 latents: Discovery, intervention, and portability. In <i>Mechanistic Interpretability Workshop at ICML</i>, 2026. <a href="https://openreview.net/forum?id=CC5xKstwmf">openreview.net/forum?id=CC5xKstwmf</a>.</li>
+    <li id="ref-chi2023">Cheng Chi, Siyuan Feng, Yilun Du, Zhenjia Xu, Eric Cousineau, Benjamin CM Burchfiel, and Shuran Song. Diffusion Policy: Visuomotor Policy Learning via Action Diffusion. In <i>Proceedings of Robotics: Science and Systems</i>, Daegu, Republic of Korea, July 2023. <a href="https://doi.org/10.15607/RSS.2023.XIX.026">doi:10.15607/RSS.2023.XIX.026</a>.</li>
+    <li id="ref-elhage2021">Nelson Elhage, Neel Nanda, Catherine Olsson, Tom Henighan, Nicholas Joseph, Ben Mann, Amanda Askell, Yuntao Bai, Anna Chen, Tom Conerly, Nova DasSarma, Dawn Drain, Deep Ganguli, Zac Hatfield-Dodds, Danny Hernandez, Andy Jones, Jackson Kernion, Liane Lovitt, Kamal Ndousse, Dario Amodei, Tom Brown, Jack Clark, Jared Kaplan, Sam McCandlish, and Chris Olah. A mathematical framework for transformer circuits. <i>Transformer Circuits Thread</i>, 2021. <a href="https://transformer-circuits.pub/2021/framework/index.html">transformer-circuits.pub/2021/framework/index.html</a>.</li>
+    <li id="ref-engels2025">Joshua Engels, Eric J. Michaud, Isaac Liao, Wes Gurnee, and Max Tegmark. Not all language model features are one-dimensionally linear. In <i>International Conference on Learning Representations</i>, 2025. <a href="https://openreview.net/forum?id=d63a4AM4hb">openreview.net/forum?id=d63a4AM4hb</a>.</li>
+    <li id="ref-fear2025">Rio Alexa Fear, Payel Mukhopadhyay, Michael McCabe, Alberto Bietti, and Miles Cranmer. Physics steering: Causal control of cross-domain concepts in a physics foundation model, 2025. <a href="https://arxiv.org/abs/2511.20798">arxiv.org/abs/2511.20798</a>.</li>
+    <li id="ref-florence2022">Pete Florence, Corey Lynch, Andy Zeng, Oscar A Ramirez, Ayzaan Wahid, Laura Downs, Adrian Wong, Johnny Lee, Igor Mordatch, and Jonathan Tompson. Implicit behavioral cloning. In Aleksandra Faust, David Hsu, and Gerhard Neumann, editors, <i>Proceedings of the 5th Conference on Robot Learning</i>, volume 164 of <i>Proceedings of Machine Learning Research</i>, pages 158–168. PMLR, 08–11 Nov 2022. <a href="https://proceedings.mlr.press/v164/florence22a.html">proceedings.mlr.press/v164/florence22a.html</a>.</li>
+    <li id="ref-joseph2026">Sonia Joseph, Quentin Garrido, Randall Balestriero, Matthew Kowal, Thomas Fel, Shahab Bakhtiari, Blake Aaron Richards, and Michael Rabbat. Interpreting physics in video world models. In <i>Proceedings of the 43rd International Conference on Machine Learning</i>, volume 306 of <i>Proceedings of Machine Learning Research</i>, pages 54687–54724. PMLR, 2026. <a href="https://proceedings.mlr.press/v306/joseph26a.html">proceedings.mlr.press/v306/joseph26a.html</a>.</li>
+    <li id="ref-lecun2022">Yann LeCun. A path towards autonomous machine intelligence. OpenReview, 2022. <a href="https://openreview.net/pdf?id=BZ5a1r-kVsf">openreview.net/pdf?id=BZ5a1r-kVsf</a>. Version 0.9.2, 2022-06-27.</li>
+    <li id="ref-maes2026">Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun, and Randall Balestriero. LeWorldModel: Stable end-to-end joint-embedding predictive architecture from pixels, 2026. <a href="https://arxiv.org/abs/2603.19312">arxiv.org/abs/2603.19312</a>.</li>
+    <li id="ref-meng2022">Kevin Meng, David Bau, Alex Andonian, and Yonatan Belinkov. Locating and editing factual associations in GPT. In <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, 2022.</li>
+    <li id="ref-micheli2023">Vincent Micheli, Eloi Alonso, and François Fleuret. Transformers are sample-efficient world models. In <i>The Eleventh International Conference on Learning Representations</i>, 2023. <a href="https://openreview.net/forum?id=vhFu1Acb0xb">openreview.net/forum?id=vhFu1Acb0xb</a>.</li>
+    <li id="ref-nanda2023">Neel Nanda, Andrew Lee, and Martin Wattenberg. Emergent linear representations in world models of self-supervised sequence models. In Yonatan Belinkov, Sophie Hao, Jaap Jumelet, Najoung Kim, Arya McCarthy, and Hosein Mohebbi, editors, <i>Proceedings of the 6th BlackboxNLP Workshop: Analyzing and Interpreting Neural Networks for NLP</i>, pages 16–30, Singapore, December 2023. Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2023.blackboxnlp-1.2">doi:10.18653/v1/2023.blackboxnlp-1.2</a>. <a href="https://aclanthology.org/2023.blackboxnlp-1.2/">aclanthology.org/2023.blackboxnlp-1.2/</a>.</li>
+    <li id="ref-rimsky2024">Nina Rimsky, Nick Gabrieli, Julian Schulz, Meg Tong, Evan Hubinger, and Alexander Turner. Steering Llama 2 via contrastive activation addition. In <i>Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</i>, pages 15504–15522, Bangkok, Thailand, August 2024. Association for Computational Linguistics. <a href="https://doi.org/10.18653/v1/2024.acl-long.828">doi:10.18653/v1/2024.acl-long.828</a>. <a href="https://aclanthology.org/2024.acl-long.828/">aclanthology.org/2024.acl-long.828/</a>.</li>
+    <li id="ref-vig2020">Jesse Vig, Sebastian Gehrmann, Yonatan Belinkov, Sharon Qian, Daniel Nevo, Yaron Singer, and Stuart Shieber. Investigating gender bias in language models using causal mediation analysis. In <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, 2020.</li>
+    <li id="ref-zhou2025">Gaoyue Zhou, Hengkai Pan, Yann LeCun, and Lerrel Pinto. DINO-WM: World models on pre-trained visual features enable zero-shot planning. In <i>Proceedings of the 42nd International Conference on Machine Learning</i>, volume 267 of <i>Proceedings of Machine Learning Research</i>, pages 79115–79135. PMLR, 2025. <a href="https://proceedings.mlr.press/v267/zhou25t.html">proceedings.mlr.press/v267/zhou25t.html</a>.</li>
+    <li id="ref-zou2023">Andy Zou, Long Phan, Sarah Chen, James Campbell, Phillip Guo, Richard Ren, Alexander Pan, Xuwang Yin, Mantas Mazeika, Ann-Kathrin Dombrowski, Shashwat Goel, Nathaniel Li, Michael J. Byun, Zifan Wang, Alex Mallen, Steven Basart, Sanmi Koyejo, Dawn Song, Matt Fredrikson, J. Zico Kolter, and Dan Hendrycks. Representation engineering: A top-down approach to AI transparency, 2023. <a href="https://arxiv.org/abs/2310.01405">arxiv.org/abs/2310.01405</a>.</li>
   </ul>
 </section>
 
@@ -381,6 +592,15 @@
       link.href = "mai" + "lto:" + address;
       link.textContent = address;
       button.replaceWith(link);
+    });
+  });
+  document.querySelectorAll(".copy").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var text = document.getElementById(button.dataset.target).textContent;
+      navigator.clipboard.writeText(text).then(function () {
+        button.textContent = "Copied";
+        setTimeout(function () { button.textContent = "Copy"; }, 1500);
+      });
     });
   });
 </script>
